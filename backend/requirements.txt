@@ -4,3 +4,4 @@ pydantic==2.10.3
 pydantic-settings==2.7.0
 python-dotenv==1.2.1
 pyzk==0.9
+fpmachine==0.0.2

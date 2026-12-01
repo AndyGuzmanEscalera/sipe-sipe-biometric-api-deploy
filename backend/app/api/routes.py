@@ -8,7 +8,7 @@ import logging
 from datetime import date
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from pydantic import ValidationError
 
 from app.config import Settings, get_settings
@@ -90,6 +90,21 @@ def users(
         total=len(items),
         users=[BiometricUser(**item) for item in items],
     )
+
+
+@router.get(
+    "/photos/{ci}",
+    dependencies=[Depends(require_api_token)],
+    tags=["device"],
+    summary="Fotografia JPEG registrada para un documento",
+)
+def photo(
+    ci: str,
+    reader: Annotated[BiometricReader, Depends(get_reader)],
+) -> Response:
+    if not ci.strip() or len(ci) > 64:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Documento invalido.")
+    return Response(content=reader.user_photo(ci), media_type="image/jpeg")
 
 
 @router.get(

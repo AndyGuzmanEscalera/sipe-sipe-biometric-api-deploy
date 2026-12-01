@@ -18,6 +18,7 @@ import platform
 import socket
 import subprocess
 import warnings
+from threading import Lock
 from contextlib import contextmanager
 from functools import lru_cache
 from struct import unpack
@@ -156,6 +157,37 @@ class BiometricReader:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self.last_transport: str | None = None
+        self._photo_lock = Lock()
+
+    def user_photo(self, ci: str) -> bytes:
+        """Obtiene la fotografia JPEG del funcionario sin alterar el equipo."""
+        document = str(ci).strip()
+        if not document:
+            raise BiometricProtocolError("El documento es obligatorio para recuperar la fotografia.")
+        try:
+            from fpmachine import ZMM220_TFT
+            with self._photo_lock:
+                device = ZMM220_TFT(
+                    self.settings.biometric_host,
+                    self.settings.biometric_port,
+                    self.settings.biometric_encoding,
+                )
+                try:
+                    device.connect(0)
+                    photo = device.get_user_pic(document)
+                finally:
+                    try:
+                        device.disconnect()
+                    except Exception:
+                        logger.warning("device_photo_disconnect_failed device_id=%s", self.settings.biometric_device_id)
+        except BiometricError:
+            raise
+        except Exception as exc:
+            logger.warning("device_photo_read_failed device_id=%s detail=%s", self.settings.biometric_device_id, explain_error(exc))
+            raise classify_error(exc)(explain_error(exc)) from exc
+        if not isinstance(photo, (bytes, bytearray)) or not photo:
+            raise BiometricProtocolError("El equipo no devolvio una fotografia valida para el documento solicitado.")
+        return bytes(photo)
 
     @contextmanager
     def session(self, transport: str | None = None) -> Iterator[Any]:
