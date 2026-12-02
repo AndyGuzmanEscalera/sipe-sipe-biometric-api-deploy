@@ -41,7 +41,8 @@ class Settings(BaseSettings):
     biometric_timeout: float = 10.0
     biometric_device_id: str = "alcaldia-central"
     biometric_transport: str = "auto"
-    biometric_encoding: str = "UTF-8"
+    # ZMM220_TFT pictures are retrieved through fpmachine using this codec.
+    biometric_encoding: str = "latin-1"
 
     biometric_api_token: SecretStr = SecretStr("")
 

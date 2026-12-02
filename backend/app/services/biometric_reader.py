@@ -165,7 +165,9 @@ class BiometricReader:
         if not document:
             raise BiometricProtocolError("El documento es obligatorio para recuperar la fotografia.")
         try:
-            from fpmachine import ZMM220_TFT
+            # Keep this constructor identical to the proven device procedure:
+            # from fpmachine.devices import ZMM220_TFT
+            from fpmachine.devices import ZMM220_TFT
             with self._photo_lock:
                 device = ZMM220_TFT(
                     self.settings.biometric_host,
@@ -183,7 +185,8 @@ class BiometricReader:
         except BiometricError:
             raise
         except Exception as exc:
-            logger.warning("device_photo_read_failed device_id=%s detail=%s", self.settings.biometric_device_id, explain_error(exc))
+            logger.exception("device_photo_read_failed device_id=%s error_type=%s", self.settings.biometric_device_id,
+                             type(exc).__name__)
             raise classify_error(exc)(explain_error(exc)) from exc
         if not isinstance(photo, (bytes, bytearray)) or not photo:
             raise BiometricProtocolError("El equipo no devolvio una fotografia valida para el documento solicitado.")
