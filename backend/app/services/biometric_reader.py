@@ -14,6 +14,7 @@ Garantias de esta capa:
 from __future__ import annotations
 
 import logging
+import os
 import platform
 import socket
 import subprocess
@@ -165,10 +166,16 @@ class BiometricReader:
         if not document:
             raise BiometricProtocolError("El documento es obligatorio para recuperar la fotografia.")
         try:
-            # Keep this constructor identical to the proven device procedure:
-            # from fpmachine.devices import ZMM220_TFT
-            from fpmachine.devices import ZMM220_TFT
             with self._photo_lock:
+                # fpmachine 0.0.2 creates a relative server.log during import.
+                # /app is intentionally read-only in production, so bind that
+                # library-only file to the existing writable tmpfs instead.
+                previous_directory = os.getcwd()
+                try:
+                    os.chdir('/tmp')
+                    from fpmachine.devices import ZMM220_TFT
+                finally:
+                    os.chdir(previous_directory)
                 device = ZMM220_TFT(
                     self.settings.biometric_host,
                     self.settings.biometric_port,
