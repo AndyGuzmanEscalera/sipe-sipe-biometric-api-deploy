@@ -3,6 +3,6 @@
     "source_sha":  "0b3ada4924f697fff3ed0666cddae16adc06a877",
     "source_branch":  "develop",
     "build_date":  "2026-12-02T15:18:03.7764404+00:00",
-    "status":  "prepared",
-    "notes":  "Runtime copiado desde sipe-sipe-biometric-api en develop; sin despliegue ni publicacion."
+    "status":  "validated",
+    "notes":  "Validated locally: Compose build/config, read-only container healthy and GET /health 200; no device or server deployment."
 }
