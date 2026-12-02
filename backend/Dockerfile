@@ -1,6 +1,6 @@
 FROM python:3.12-slim-bookworm
-ARG SOURCE_REVISION=632b7e0e0c687606ad62e675802b976a13252505
-ARG RELEASE_VERSION=qa-632b7e0e0c68
+ARG SOURCE_REVISION=a1c06d9c85d5b801e1006bf0f6fa80b30654002c
+ARG RELEASE_VERSION=qa-a1c06d9c85d5
 LABEL org.opencontainers.image.source="https://github.com/AndyGuzmanEscalera/sipe-sipe-biometric-api" \
       org.opencontainers.image.revision="${SOURCE_REVISION}" \
       org.opencontainers.image.version="${RELEASE_VERSION}"

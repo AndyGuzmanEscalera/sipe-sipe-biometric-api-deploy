@@ -1,8 +1,8 @@
 {
-    "release": "qa-632b7e0e0c68",
-    "source_sha": "632b7e0e0c687606ad62e675802b976a13252505",
-    "source_branch": "develop",
-    "build_date": "2026-11-23T17:44:44.9097733+00:00",
-    "status": "validated",
-    "notes": "Runtime validado localmente con paginacion estable por snapshot: build Docker, Compose con puerto publicado solo en 127.0.0.1:8200, health 200, attendance sin token 401, puerto 4370 no publicado y snapshot_id presente en la respuesta. Sin publicacion ni deploy al servidor."
+    "release":  "qa-a1c06d9c85d5",
+    "source_sha":  "a1c06d9c85d5b801e1006bf0f6fa80b30654002c",
+    "source_branch":  "develop",
+    "build_date":  "2026-12-02T13:14:55.9979167+00:00",
+    "status":  "prepared",
+    "notes":  "Runtime copiado desde sipe-sipe-biometric-api en develop; sin despliegue ni publicacion."
 }
